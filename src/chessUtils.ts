@@ -2,8 +2,9 @@ import type { Chess, Color, Move, Piece, PieceSymbol, Square } from 'chess.js';
 
 const pieceValues: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
-export function pieceImage(piece: Piece) {
-  return `/pieces/${piece.color}${piece.type}.svg`;
+// BASE_URL is "/Chess/" on GitHub Pages (see vite.config.ts), so images are found there too.
+export function pieceImage(piece: Pick<Piece, 'color' | 'type'>) {
+  return `${import.meta.env.BASE_URL}pieces/${piece.color}${piece.type}.svg`;
 }
 
 // The pieces that `color` has captured, biggest first.

@@ -1,6 +1,7 @@
 import type { PieceSymbol } from 'chess.js';
 import type { Copy } from './i18n';
 import type { CharacterSet } from './pieceSets';
+import { pieceImage } from './chessUtils';
 
 const pieceTypes: PieceSymbol[] = ['k', 'q', 'r', 'b', 'n', 'p'];
 
@@ -16,7 +17,7 @@ export default function Rules({ copy, characters }: { copy: Copy; characters: Ch
         {copy.pieces.map((piece, index) => (
           <article key={piece.name} className="flex gap-3 rounded-2xl bg-panel p-4 ring-1 ring-line transition hover:bg-chip-strong hover:ring-accent/40">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sq-light to-sq-dark">
-              <img src={`/pieces/w${pieceTypes[index]}.svg`} alt="" className="h-9 w-9 drop-shadow" />
+              <img src={pieceImage({ color: 'w', type: pieceTypes[index] })} alt="" className="h-9 w-9 drop-shadow" />
             </span>
             <div><h3 className="font-extrabold text-accent">{piece.name}{characters && <span className="ml-2 text-lg">{characters.w[pieceTypes[index]]} {characters.b[pieceTypes[index]]}</span>}</h3><p className="mt-1 text-sm leading-5 text-soft">{piece.move}</p></div>
           </article>
