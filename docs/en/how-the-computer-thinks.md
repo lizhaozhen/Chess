@@ -1,6 +1,6 @@
 # How the computer thinks
 
-[中文](../zh/how-the-computer-thinks.md) · **English**
+**English** · [中文](../zh/how-the-computer-thinks.md)
 
 This explains, in plain words, how the computer opponent plays chess. It's written for parents and kids to read together.
 The code is in the `src/engine/` folder, under 200 lines in total.

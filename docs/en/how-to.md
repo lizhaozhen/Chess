@@ -1,6 +1,6 @@
 # Making changes
 
-[中文](../zh/how-to.md) · **English**
+**English** · [中文](../zh/how-to.md)
 
 The most common changes, step by step. Save your edits and the page opened by `npm run dev` refreshes by itself.
 

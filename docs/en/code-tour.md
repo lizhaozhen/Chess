@@ -1,6 +1,6 @@
 # Code tour
 
-[中文](../zh/code-tour.md) · **English**
+**English** · [中文](../zh/code-tour.md)
 
 This document walks through the whole project: what each file does and how they work together.
 All source code lives in the `src/` folder.
@@ -56,6 +56,7 @@ main.tsx                    Starts the page and loads all styles
 | `opponents.ts` | Names and descriptions of the four opponents; saves the "opponent + side" setting |
 | `chessUtils.ts` | Helpers: piece image paths, captured pieces, which king is in check, capture events, how far undo goes back |
 | `useAppearance.ts` | Groups theme, piece style and mute together |
+| `useLocale.ts` | Page language (English by default), remembered between visits; also sets the page title |
 | `themes.ts` | Theme list (name, icon, sound pack, capture emoji) and theme switching |
 | `pieceSets.ts` | Character pieces for each theme; remembers "classic / characters" |
 | `sounds.ts` | Plays sounds, mute, picks the right sound for a move |

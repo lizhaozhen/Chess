@@ -1,6 +1,6 @@
 # 动手改一改
 
-**中文** · [English](../en/how-to.md)
+[English](../en/how-to.md) · **中文**
 
 几种最常见的改动，一步一步来。改完保存，`npm run dev` 打开的页面会自动刷新。
 

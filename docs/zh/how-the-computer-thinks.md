@@ -1,6 +1,6 @@
 # 电脑是怎么想的
 
-**中文** · [English](../en/how-the-computer-thinks.md)
+[English](../en/how-the-computer-thinks.md) · **中文**
 
 这份文档用大白话讲电脑对手是怎么下棋的，适合大人和孩子一起读。
 代码在 `src/engine/` 文件夹里，一共不到 200 行。

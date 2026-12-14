@@ -1,33 +1,34 @@
-# 一起下棋 · Let's Play Chess
+# Let's Play Chess · 一起下棋
 
-**中文** · [English](README.en.md)
+**English** · [中文](README.zh-CN.md)
 
-**▶ 在线试玩：https://lizhaozhen.github.io/Chess/**
+**▶ Play online: https://lizhaozhen.github.io/Chess/**
 
-一个给小朋友和家长一起玩、一起学的国际象棋网页游戏。
-可以两个人对下，也可以挑战三个不同难度的电脑对手；有 10 个主题、角色棋子、音效和吃子动画。
+A chess web game for kids and parents to play and learn together.
+Play each other, or take on one of three computer opponents. There are 10 themes,
+character pieces, sounds and capture animations.
 
-## 功能一览
+## Features
 
-| 功能 | 说明 |
+| Feature | What it does |
 |---|---|
-| 两种玩法 | 两人轮流对下，或者和电脑下：🐰 小兔子（很好赢）、🦊 小狐狸（偶尔犯错）、🦁 大狮子（认真思考） |
-| 执白或执黑 | 和电脑下时可以选执哪一方；执黑时棋盘自动翻转，你的棋子在下方 |
-| 悔棋 | 点"悔棋"或按 ⌘/Ctrl + Z；和电脑下时会同时退回电脑的那一步 |
-| 10 个主题 | 经典木纹、魔法学院、卡通乐园、粉红小猪、海底世界、恐龙世界、太空探险、糖果王国、冰雪世界、彩虹独角兽 |
-| 角色棋子 | 每个主题有自己的一套角色（比如恐龙、宇航员），角落的小标记告诉你它其实是哪种棋子；也可以切回经典棋子 |
-| 音效 | 每个主题一整套音效（选子、走棋、吃子、易位、将军、将死、悔棋），全部用代码实时合成，可以静音 |
-| 吃子动画 | 被吃的棋子转着圈飞走，冒出主题小图案，弹出"吃掉啦！"，棋盘轻轻一震 |
-| 规则讲解 | 页面下方有每种棋子的走法和基本规则 |
-| 中英双语 | 右上角一键切换 |
+| Two ways to play | Two players taking turns, or against the computer: 🐰 Bunny (easy to beat), 🦊 Fox (makes mistakes), 🦁 Lion (thinks hard) |
+| Play White or Black | Against the computer you choose your side; as Black the board flips so your pieces are at the bottom |
+| Undo | Press **Undo** or ⌘/Ctrl + Z; against the computer it also takes back the computer's reply |
+| 10 themes | Classic Wood, Wizard Academy, Cartoon Land, Pink Piggy, Under the Sea, Dino World, Space Adventure, Candy Kingdom, Snowland, Rainbow Unicorn |
+| Character pieces | Each theme has its own cast (dinosaurs, astronauts…); a small corner badge shows which real piece it is. You can switch back to classic pieces |
+| Sounds | Every theme has a full sound set (select, move, capture, castle, check, checkmate, undo), all synthesized in code. Can be muted |
+| Capture animation | The captured piece spins away, themed emoji burst out, a "Gotcha!" bubble pops up and the board shakes a little |
+| Rules guide | How each piece moves and the basic rules, at the bottom of the page |
+| English and Chinese | English by default; switch with one click, top right |
 
-你的选择（主题、棋子样式、对手、执哪一方、静音）都会记在浏览器里，下次打开还在。
+Your choices (language, theme, piece style, opponent, side, mute) are saved in the browser and are still there next time.
 
-## 怎么运行
+## Running it
 
-只想玩的话，直接打开上面的在线链接就行。下面是在自己电脑上运行的方法。
+Just want to play? Open the online link above. The steps below are for running it on your own computer.
 
-需要先安装 [Node.js](https://nodejs.org/)（建议 20 或更新的版本）。
+Install [Node.js](https://nodejs.org/) first (version 20 or newer recommended).
 
 ```bash
 npm install
@@ -37,42 +38,42 @@ npm install
 npm run dev
 ```
 
-然后在浏览器打开终端里显示的地址（通常是 http://localhost:5173）。
+Then open the address shown in the terminal (usually http://localhost:5173).
 
-打包成可以发布的静态网页（输出到 `dist/` 文件夹）：
+To build a static site you can publish (output goes to `dist/`):
 
 ```bash
 npm run build
 ```
 
-## 怎么玩
+## How to play
 
-1. 右侧面板最上面选**对手**：两人对下，或者小兔子 / 小狐狸 / 大狮子。
-2. 和电脑下时，选**我执**白方还是黑方（换边会重新开一局）。
-3. 点一个自己的棋子，能走的格子会出现小圆点；再点其中一个格子就走过去了。
-4. 走错了就点**悔棋**。
-5. 右上角的主题按钮可以换主题，面板底部可以在"经典棋子"和"角色棋子"之间切换。
+1. At the top of the right-hand panel, pick an **Opponent**: two players, or Bunny / Fox / Lion.
+2. Against the computer, choose whether **I play** White or Black (switching sides starts a new game).
+3. Click one of your pieces: dots appear on the squares it can move to. Click one of those squares to move.
+4. Made a mistake? Press **Undo**.
+5. The theme button at the top right changes the theme; at the bottom of that popup you can switch between classic and character pieces.
 
-小提示：兵走到对方底线时，现在会自动变成后。
+Tip: a pawn that reaches the far rank currently always becomes a queen.
 
-## 文档
+## Documentation
 
-- [代码导览](docs/zh/code-tour.md)：每个文件是做什么的，数据是怎么流动的
-- [动手改一改](docs/zh/how-to.md)：加一个主题、换一个音效、换角色、调电脑难度
-- [电脑是怎么想的](docs/zh/how-the-computer-thinks.md)：用大白话讲象棋引擎，适合和孩子一起读
+- [Code tour](docs/en/code-tour.md): what each file does and how data flows
+- [Making changes](docs/en/how-to.md): add a theme, change a sound, swap characters, tune the computer
+- [How the computer thinks](docs/en/how-the-computer-thinks.md): the chess engine in plain words, to read with your kids
 
-## 技术栈
+## Built with
 
-React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js)（走法规则）
+React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js) (move rules)
 
-项目约定写在 [AGENTS.md](AGENTS.md)：每个源文件不超过 200 行，每个函数不超过 50 行，
-组件尽量小、好读，方便大人和孩子一起学。
+Project conventions are in [AGENTS.md](AGENTS.md): every source file at most 200 lines,
+every function at most 50 lines, small readable components so a parent and child can learn together.
 
-## 素材与授权
+## Assets and licenses
 
-- 棋子图片：Sahne Chess & Checkers Pieces，作者 BarioIsCoding，MIT License，
-  放在 `public/pieces`（授权文件 [public/pieces/LICENSE](public/pieces/LICENSE)）。
-  来源：https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces
-- 角色棋子和背景装饰用的是系统自带的表情符号，由你的设备自己显示。
-- 所有音效都是代码实时合成的，没有音频文件。
-- 主题都是原创配色，没有使用任何影视或卡通作品的角色、名字或标志。
+- Chess piece images: Sahne Chess & Checkers Pieces by BarioIsCoding, MIT License,
+  stored in `public/pieces` (license file: [public/pieces/LICENSE](public/pieces/LICENSE)).
+  Source: https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces
+- Character pieces and background decorations use your device's built-in emoji.
+- All sounds are synthesized in code; there are no audio files.
+- All themes use original color schemes and no characters, names or logos from films or cartoons.

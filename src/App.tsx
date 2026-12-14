@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import ChessBoard from './ChessBoard';
 import Header from './Header';
 import OpponentPicker from './OpponentPicker';
@@ -7,15 +6,15 @@ import Rules from './Rules';
 import StatusPanel from './StatusPanel';
 import ThemePicker from './ThemePicker';
 import { translations } from './i18n';
-import type { Locale } from './i18n';
 import { useAppearance } from './useAppearance';
+import { useLocale } from './useLocale';
 import { useMatch } from './useMatch';
 
 // The board grows to fill the screen height, leaving room for the header and player bars.
 const boardColumn = 'mx-auto flex w-full max-w-[min(900px,max(20rem,calc(100vh_-_12rem)))] flex-col gap-3';
 
 export default function App() {
-  const [locale, setLocale] = useState<Locale>('zh');
+  const [locale, setLocale] = useLocale();
   const copy = translations[locale];
   const look = useAppearance();
   const match = useMatch(locale, copy);
