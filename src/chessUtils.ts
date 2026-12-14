@@ -36,3 +36,17 @@ export function captureOf(move: Move): CaptureEvent | null {
   const square = (move.flags.includes('e') ? `${move.to[0]}${move.from[1]}` : move.to) as Square;
   return { id: nextCaptureId++, square, piece: { color: move.color === 'w' ? 'b' : 'w', type: move.captured } };
 }
+
+// Who makes the move number `plies` (counting from 0): White moves first.
+const moverOf = (plies: number): Color => (plies % 2 === 0 ? 'w' : 'b');
+
+// How many moves to keep after "undo", or null if there is nothing to take back.
+// Against the computer we also take back its reply, so it is your turn again.
+export function undoTarget(length: number, computer: Color | null): number | null {
+  let target = length - 1;
+  while (computer && target > 0 && moverOf(target) === computer) target--;
+  if (target < 0) return null;
+  // Only the computer's opening move would be removed: nothing of yours to take back.
+  if (computer && moverOf(target) === computer) return null;
+  return target;
+}

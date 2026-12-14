@@ -19,6 +19,12 @@ export type Copy = {
   theme: string;
   pieceStyle: string;
   captureCheer: string;
+  opponent: string;
+  playAs: string;
+  you: string;
+  thinking: string;
+  youWin: string;
+  youLose: string;
   classicPieces: string;
   characterPieces: string;
   tip: string;
@@ -42,7 +48,7 @@ export const translations: Record<Locale, Copy> = {
     instruction: '点击棋子，再点一个亮起的格子，就能走棋。',
     white: '白方', black: '黑方', nowPlaying: '现在轮到', moveList: '棋谱', moveCount: '步',
     emptyMoves: '等你们下第一步 ✨', restart: '重新摆棋',
-    undo: '悔棋', undoHint: '走错了？点“悔棋”或按 ⌘/Ctrl + Z 退回一步。', gameOver: '对局结束', soundOn: '关闭音效', soundOff: '打开音效', theme: '主题', pieceStyle: '棋子', captureCheer: '吃掉啦！', classicPieces: '经典棋子', characterPieces: '角色棋子',
+    undo: '悔棋', undoHint: '走错了？点“悔棋”或按 ⌘/Ctrl + Z 退回一步。', gameOver: '对局结束', soundOn: '关闭音效', soundOff: '打开音效', theme: '主题', pieceStyle: '棋子', captureCheer: '吃掉啦！', opponent: '对手', playAs: '我执', you: '你', thinking: '思考中…', youWin: '你赢啦！🎉', youLose: '这局输了，再来一局吧！', classicPieces: '经典棋子', characterPieces: '角色棋子',
     tip: '小提示：兵走到底线时会自动变成后。', footer: '一格一格地走，一起学会下棋。',
     checkmate: '{side}被将死', draw: '平局', check: '{side}被将军', turn: '{side}走棋',
     rulesHeading: '国际象棋怎么玩？',
@@ -72,7 +78,7 @@ export const translations: Record<Locale, Copy> = {
     instruction: 'Select a piece, then choose a highlighted square to move.',
     white: 'White', black: 'Black', nowPlaying: 'To move', moveList: 'Moves', moveCount: 'moves',
     emptyMoves: 'Your first move goes here ✨', restart: 'New game',
-    undo: 'Undo', undoHint: 'Made a mistake? Press Undo or ⌘/Ctrl + Z to take back a move.', gameOver: 'Game over', soundOn: 'Mute sounds', soundOff: 'Turn sounds on', theme: 'Theme', pieceStyle: 'Pieces', captureCheer: 'Gotcha!', classicPieces: 'Classic', characterPieces: 'Characters',
+    undo: 'Undo', undoHint: 'Made a mistake? Press Undo or ⌘/Ctrl + Z to take back a move.', gameOver: 'Game over', soundOn: 'Mute sounds', soundOff: 'Turn sounds on', theme: 'Theme', pieceStyle: 'Pieces', captureCheer: 'Gotcha!', opponent: 'Opponent', playAs: 'I play', you: 'You', thinking: 'Thinking…', youWin: 'You won! 🎉', youLose: 'You lost this one. Try again!', classicPieces: 'Classic', characterPieces: 'Characters',
     tip: 'Tip: A pawn reaching the far rank promotes to a queen automatically.',
     footer: 'One square at a time, learning chess together.',
     checkmate: '{side} is checkmated', draw: 'Draw', check: '{side} is in check', turn: '{side} to move',

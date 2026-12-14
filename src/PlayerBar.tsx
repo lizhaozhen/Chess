@@ -4,10 +4,10 @@ import { capturedBy, materialScore, pieceImage } from './chessUtils';
 import PieceView from './PieceView';
 import type { CharacterSet } from './pieceSets';
 
-type Props = { game: Chess; color: Color; copy: Copy; characters: CharacterSet | null };
+type Props = { game: Chess; color: Color; copy: Copy; characters: CharacterSet | null; tag: string | null; thinking: boolean };
 
 // One player's strip above or below the board: name, whose turn, captured pieces.
-export default function PlayerBar({ game, color, copy, characters }: Props) {
+export default function PlayerBar({ game, color, copy, characters, tag, thinking }: Props) {
   const opponent: Color = color === 'w' ? 'b' : 'w';
   const captured = capturedBy(game, color);
   const lead = materialScore(captured) - materialScore(capturedBy(game, opponent));
@@ -20,6 +20,8 @@ export default function PlayerBar({ game, color, copy, characters }: Props) {
         {characters ? <span className="text-2xl leading-none">{characters[color].k}</span> : <img src={pieceImage({ color, type: 'k' })} alt="" className="h-7 w-7" />}
       </span>
       <span className="font-extrabold text-fg">{name}</span>
+      {tag && <span className="truncate rounded-full bg-chip px-2 py-0.5 text-xs font-bold text-muted ring-1 ring-line">{tag}</span>}
+      {thinking && <span className="animate-pulse text-xs font-bold text-accent">{copy.thinking}</span>}
       {isActive && <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" /></span>}
       <div className="ml-auto flex min-w-0 items-center">
         <div className="flex -space-x-2 overflow-hidden">

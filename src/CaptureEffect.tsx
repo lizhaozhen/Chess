@@ -3,7 +3,7 @@ import type { CaptureEvent } from './chessUtils';
 import PieceView from './PieceView';
 import type { CharacterSet } from './pieceSets';
 
-type Props = { event: CaptureEvent; burst: string[]; characters: CharacterSet | null; cheer: string };
+type Props = { event: CaptureEvent; flipped: boolean; burst: string[]; characters: CharacterSet | null; cheer: string };
 
 const files = 'abcdefgh';
 const particleCount = 10;
@@ -21,9 +21,9 @@ function particleStyle(index: number): CSSProperties {
 }
 
 // Drawn on top of the board, over the square where a piece was captured.
-export default function CaptureEffect({ event, burst, characters, cheer }: Props) {
-  const column = files.indexOf(event.square[0]);
-  const row = 8 - Number(event.square[1]);
+export default function CaptureEffect({ event, flipped, burst, characters, cheer }: Props) {
+  const column = flipped ? 7 - files.indexOf(event.square[0]) : files.indexOf(event.square[0]);
+  const row = flipped ? Number(event.square[1]) - 1 : 8 - Number(event.square[1]);
   return (
     <div
       aria-hidden="true"

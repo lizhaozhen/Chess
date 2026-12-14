@@ -16,6 +16,7 @@ type Props = {
   characters: CharacterSet | null;
   capture: CaptureEvent | null;
   burst: string[];
+  flipped: boolean;
 };
 
 type CellInfo = {
@@ -71,7 +72,7 @@ function SquareCell({ cell, props }: { cell: CellInfo; props: Props }) {
 function buildCells(props: Props): CellInfo[] {
   const lastMove = props.game.history({ verbose: true }).at(-1);
   const checkSquare = checkedKing(props.game);
-  return props.game.board().flatMap((rank, row) => rank.map((piece, column) => {
+  const cells = props.game.board().flatMap((rank, row) => rank.map((piece, column) => {
     const square = `${files[column]}${8 - row}` as Square;
     return {
       square,
@@ -81,9 +82,15 @@ function buildCells(props: Props): CellInfo[] {
       isTarget: props.targets.includes(square),
       isLastMove: lastMove?.from === square || lastMove?.to === square,
       isCheck: checkSquare === square,
-      rankLabel: column === 0 ? String(8 - row) : null,
-      fileLabel: row === 7 ? files[column] : null,
     };
+  }));
+  // Playing Black? Turn the board around so your pieces are at the bottom.
+  const shown = props.flipped ? cells.reverse() : cells;
+  // Coordinates go along the left edge and bottom edge of the board as you see it.
+  return shown.map((cell, index) => ({
+    ...cell,
+    rankLabel: index % 8 === 0 ? cell.square[1] : null,
+    fileLabel: index >= 56 ? cell.square[0] : null,
   }));
 }
 
@@ -112,7 +119,7 @@ export default function ChessBoard(props: Props) {
             {buildCells(props).map((cell) => <SquareCell key={cell.square} cell={cell} props={props} />)}
           </div>
           {props.capture && (
-            <CaptureEffect key={props.capture.id} event={props.capture} burst={props.burst} characters={props.characters} cheer={props.copy.captureCheer} />
+            <CaptureEffect key={props.capture.id} event={props.capture} flipped={props.flipped} burst={props.burst} characters={props.characters} cheer={props.copy.captureCheer} />
           )}
         </div>
       </div>
