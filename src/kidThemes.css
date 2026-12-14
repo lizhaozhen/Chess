@@ -1,0 +1,115 @@
+/* Themes made for kids. Same variables as themes.css. */
+
+/* Space is dark; the others are bright with white cards. */
+[data-theme='space'] {
+  --panel: rgba(255, 255, 255, 0.06); --chip: rgba(255, 255, 255, 0.05); --chip-strong: rgba(255, 255, 255, 0.12);
+  --well: rgba(0, 0, 0, 0.25); --line: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dino'],
+[data-theme='candy'],
+[data-theme='snow'],
+[data-theme='unicorn'] {
+  --panel: rgba(255, 255, 255, 0.78); --chip: rgba(255, 255, 255, 0.6); --chip-strong: rgba(255, 255, 255, 0.95);
+  --well: rgba(255, 255, 255, 0.7); --line: rgba(60, 40, 80, 0.12);
+  --piece-filter: drop-shadow(0 4px 0 rgba(40, 30, 60, 0.2));
+  --font: "Chalkboard SE", "Comic Sans MS", "Arial Rounded MT Bold", ui-rounded, "PingFang SC", sans-serif;
+  --title-font: var(--font);
+}
+
+/* Dino World: sandy squares, jungle leaves and a big orange sun. */
+[data-theme='dino'] {
+  --accent: 255 140 40; --accent-light: 255 190 110; --accent-dark: 230 100 20; --ink: 255 255 255;
+  --fg: 50 70 40; --heading: 60 140 60; --muted: 100 120 85; --faint: 140 155 120; --soft: 80 100 65;
+  --sq-light: 246 238 200; --sq-dark: 122 176 92; --sq-light-label: 110 150 80; --sq-dark-label: 250 245 220;
+  --hl-last: 255 220 80; --hl-select: 255 180 60; --hint: 230 90 40;
+  --frame-1: 255 170 60; --frame-2: 140 190 80; --frame-3: 90 120 50; --frame-in-1: 255 250 235; --frame-in-2: 236 245 210;
+  --glow: 140 200 90;
+  --page-bg:
+    radial-gradient(circle at 88% 8%, rgba(255, 190, 80, 0.55) 0 60px, transparent 140px),
+    linear-gradient(180deg, #d4f0c0 0%, #f3f7d4 60%, #fdf0c2 100%);
+  --decor-opacity: 0.6;
+  --decor:
+    radial-gradient(ellipse 18px 9px at 40px 60px, #8cc463 98%, transparent),
+    radial-gradient(ellipse 12px 6px at 210px 150px, #6aa84f 98%, transparent),
+    radial-gradient(circle at 290px 40px, #f6c35b 4px, transparent 5px);
+}
+
+/* Space Adventure: deep space, glowing planets and twinkling stars. */
+[data-theme='space'] {
+  --accent: 110 231 255; --accent-light: 180 245 255; --accent-dark: 40 170 220; --ink: 8 10 40;
+  --fg: 230 236 255; --heading: 180 240 255; --muted: 160 170 220; --faint: 120 130 180; --soft: 200 208 240;
+  --sq-light: 220 228 255; --sq-dark: 70 90 180; --sq-light-label: 70 90 180; --sq-dark-label: 220 228 255;
+  --hl-last: 255 210 90; --hl-select: 255 120 220; --hint: 255 120 220;
+  --frame-1: 120 220 255; --frame-2: 140 90 255; --frame-3: 30 20 80; --frame-in-1: 20 24 60; --frame-in-2: 8 10 30;
+  --glow: 110 160 255;
+  --piece-filter: drop-shadow(0 5px 4px rgba(0, 0, 20, 0.5)) drop-shadow(0 0 6px rgba(110, 231, 255, 0.45));
+  --font: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --title-font: var(--font);
+  --page-bg:
+    radial-gradient(circle at 85% 15%, #ffb36b 0 26px, rgba(255, 140, 80, 0.25) 30px, transparent 70px),
+    radial-gradient(ellipse at 10% 80%, rgba(255, 80, 200, 0.22), transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(60, 120, 255, 0.25), transparent 55%),
+    linear-gradient(170deg, #0b1030 0%, #050616 100%);
+  --decor-opacity: 1;
+  --decor:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #bfe9ff, transparent),
+    radial-gradient(2px 2px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 240px 190px, #ffd6f5, transparent),
+    radial-gradient(1.5px 1.5px at 310px 100px, #fff, transparent);
+}
+
+/* Candy Kingdom: vanilla and mint squares, sprinkles everywhere. */
+[data-theme='candy'] {
+  --accent: 160 90 240; --accent-light: 210 170 255; --accent-dark: 130 60 210; --ink: 255 255 255;
+  --fg: 80 40 100; --heading: 255 90 170; --muted: 140 100 150; --faint: 180 150 190; --soft: 110 70 130;
+  --sq-light: 255 248 230; --sq-dark: 150 225 205; --sq-light-label: 80 170 150; --sq-dark-label: 255 255 255;
+  --hl-last: 255 230 100; --hl-select: 255 170 210; --hint: 255 90 170;
+  --frame-1: 255 110 180; --frame-2: 255 220 90; --frame-3: 140 200 255; --frame-in-1: 255 255 255; --frame-in-2: 255 236 246;
+  --glow: 255 140 210;
+  --page-bg: linear-gradient(160deg, #ffd6f0 0%, #f3e3ff 50%, #d6f5ff 100%);
+  --decor-opacity: 0.85;
+  --decor:
+    radial-gradient(ellipse 8px 3px at 30px 40px, #ff7eb6 98%, transparent),
+    radial-gradient(ellipse 3px 8px at 180px 120px, #7ed6ff 98%, transparent),
+    radial-gradient(ellipse 8px 3px at 270px 60px, #ffd84d 98%, transparent),
+    radial-gradient(ellipse 3px 8px at 100px 180px, #b98bff 98%, transparent),
+    radial-gradient(circle at 230px 190px, #ff9a6b 3px, transparent 4px);
+}
+
+/* Snowland: ice-blue squares, falling snowflakes and berry-red hints. */
+[data-theme='snow'] {
+  --accent: 60 140 230; --accent-light: 140 195 245; --accent-dark: 30 100 190; --ink: 255 255 255;
+  --fg: 30 55 90; --heading: 50 120 210; --muted: 90 115 150; --faint: 140 160 190; --soft: 60 85 120;
+  --sq-light: 250 253 255; --sq-dark: 150 200 235; --sq-light-label: 110 160 210; --sq-dark-label: 255 255 255;
+  --hl-last: 255 225 120; --hl-select: 255 200 110; --hint: 230 80 120;
+  --frame-1: 200 235 255; --frame-2: 130 180 230; --frame-3: 80 120 190; --frame-in-1: 255 255 255; --frame-in-2: 230 243 255;
+  --glow: 150 210 255;
+  --page-bg:
+    linear-gradient(180deg, transparent 85%, rgba(255, 255, 255, 0.9) 100%),
+    linear-gradient(180deg, #cfe8ff 0%, #e9f5ff 60%, #f7fbff 100%);
+  --decor-opacity: 0.9;
+  --decor:
+    radial-gradient(circle at 30px 40px, #ffffff 4px, transparent 5px),
+    radial-gradient(circle at 120px 150px, #ffffff 3px, transparent 4px),
+    radial-gradient(circle at 220px 70px, #b4d7f5 3px, transparent 4px),
+    radial-gradient(circle at 300px 180px, #ffffff 5px, transparent 6px);
+}
+
+/* Rainbow Unicorn: pastel rainbow sky, lilac squares and sparkles. */
+[data-theme='unicorn'] {
+  --accent: 200 100 220; --accent-light: 235 170 245; --accent-dark: 170 70 200; --ink: 255 255 255;
+  --fg: 70 50 100; --heading: 200 100 220; --muted: 130 110 160; --faint: 170 155 195; --soft: 100 80 130;
+  --sq-light: 255 250 255; --sq-dark: 196 170 240; --sq-light-label: 160 130 210; --sq-dark-label: 255 255 255;
+  --hl-last: 255 225 130; --hl-select: 255 190 220; --hint: 255 120 170;
+  --frame-1: 255 120 150; --frame-2: 255 210 100; --frame-3: 120 200 255; --frame-in-1: 255 255 255; --frame-in-2: 248 236 255;
+  --glow: 230 160 255;
+  --page-bg: linear-gradient(160deg, #e9dcff 0%, #ffdcf0 35%, #ffe9d6 65%, #d9f7ec 100%);
+  --decor-opacity: 0.9;
+  --decor:
+    radial-gradient(circle at 40px 50px, #fff 3px, transparent 4px),
+    radial-gradient(circle at 150px 140px, #ffe27a 3px, transparent 4px),
+    radial-gradient(circle at 260px 60px, #ffffff 4px, transparent 5px),
+    radial-gradient(circle at 300px 190px, #f6a8ff 3px, transparent 4px);
+}

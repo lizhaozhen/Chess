@@ -1,0 +1,12 @@
+# Installed packages and build output (recreated by npm install / npm run build)
+node_modules/
+dist/
+
+# Local Claude settings that are personal to this computer
+.claude/settings.local.json
+
+# System and editor clutter
+.DS_Store
+*.log
+.vscode/
+.idea/

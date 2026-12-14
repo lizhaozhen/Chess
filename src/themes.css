@@ -1,0 +1,118 @@
+/* Every theme is a set of variables. Colors are "R G B" so Tailwind can add transparency (bg-accent/20).
+   panel/chip/well/line are ready-made see-through colors for cards, buttons and borders. */
+
+/* Dark themes share these card colors. */
+:root,
+[data-theme='classic'],
+[data-theme='wizard'],
+[data-theme='ocean'] {
+  --panel: rgba(255, 255, 255, 0.06); --chip: rgba(255, 255, 255, 0.05); --chip-strong: rgba(255, 255, 255, 0.12);
+  --well: rgba(0, 0, 0, 0.2); --line: rgba(255, 255, 255, 0.12);
+  --decor: none; --decor-opacity: 0;
+  --title-font: var(--font);
+}
+
+/* Classic Wood: warm wood board and gold trim. */
+:root,
+[data-theme='classic'] {
+  --accent: 233 199 127; --accent-light: 240 208 142; --accent-dark: 200 150 80; --ink: 42 23 11;
+  --fg: 246 236 216; --heading: 251 231 184; --muted: 201 180 143; --faint: 169 155 128; --soft: 214 200 171;
+  --sq-light: 240 217 176; --sq-dark: 181 131 90; --sq-light-label: 168 120 75; --sq-dark-label: 246 227 193;
+  --hl-last: 246 216 96; --hl-select: 255 215 106; --hint: 43 26 14;
+  --frame-1: 233 199 127; --frame-2: 167 116 63; --frame-3: 91 53 25; --frame-in-1: 74 43 22; --frame-in-2: 42 23 11;
+  --glow: 233 199 127;
+  --piece-filter: drop-shadow(0 5px 4px rgba(40, 20, 5, 0.45));
+  --font: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --title-font: Georgia, "Songti SC", serif;
+  --page-bg:
+    radial-gradient(ellipse at 15% -10%, rgba(233, 199, 127, 0.18), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(46, 104, 84, 0.28), transparent 55%),
+    linear-gradient(160deg, #1d1712 0%, #120e0b 100%);
+}
+
+/* Wizard Academy: candle-lit gold, enchanted violet stone and a starry night sky. */
+[data-theme='wizard'] {
+  --accent: 242 199 92; --accent-light: 255 224 138; --accent-dark: 184 134 46; --ink: 26 16 48;
+  --fg: 239 231 214; --heading: 255 233 168; --muted: 183 174 214; --faint: 142 134 179; --soft: 211 205 234;
+  --sq-light: 232 220 192; --sq-dark: 91 74 138; --sq-light-label: 107 90 154; --sq-dark-label: 232 220 192;
+  --hl-last: 159 216 255; --hl-select: 201 167 255; --hint: 40 170 235;
+  --frame-1: 242 199 92; --frame-2: 107 79 163; --frame-3: 27 18 64; --frame-in-1: 36 26 74; --frame-in-2: 16 11 38;
+  --glow: 150 110 255;
+  --piece-filter: drop-shadow(0 5px 4px rgba(10, 5, 30, 0.5)) drop-shadow(0 0 6px rgba(190, 160, 255, 0.55));
+  --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", serif;
+  --page-bg:
+    radial-gradient(ellipse at 20% -10%, rgba(242, 199, 92, 0.16), transparent 50%),
+    radial-gradient(ellipse at 85% 30%, rgba(120, 80, 220, 0.3), transparent 55%),
+    linear-gradient(170deg, #141033 0%, #0a0a1f 100%);
+  --decor-opacity: 0.9;
+  --decor:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #ffe9a8, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #d9ccff, transparent),
+    radial-gradient(2px 2px at 300px 90px, #ffe9a8, transparent);
+}
+
+/* Under the Sea: deep blue water, coral hints and rising bubbles. */
+[data-theme='ocean'] {
+  --accent: 94 234 212; --accent-light: 153 246 228; --accent-dark: 20 184 166; --ink: 4 30 50;
+  --fg: 224 247 250; --heading: 165 243 252; --muted: 150 200 215; --faint: 110 160 180; --soft: 190 225 235;
+  --sq-light: 216 243 240; --sq-dark: 42 140 158; --sq-light-label: 42 140 158; --sq-dark-label: 216 243 240;
+  --hl-last: 255 214 102; --hl-select: 255 200 87; --hint: 255 112 90;
+  --frame-1: 120 230 220; --frame-2: 40 150 180; --frame-3: 10 50 80; --frame-in-1: 8 60 90; --frame-in-2: 4 30 50;
+  --glow: 60 200 255;
+  --piece-filter: drop-shadow(0 5px 4px rgba(0, 20, 40, 0.45));
+  --font: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --page-bg:
+    radial-gradient(ellipse at 50% -20%, rgba(150, 240, 255, 0.25), transparent 55%),
+    linear-gradient(180deg, #0a4a6e 0%, #052a45 60%, #031a2e 100%);
+  --decor-opacity: 0.5;
+  --decor:
+    radial-gradient(circle at 40px 60px, transparent 5px, rgba(200, 245, 255, 0.5) 6px, transparent 7px),
+    radial-gradient(circle at 190px 150px, transparent 3px, rgba(200, 245, 255, 0.5) 4px, transparent 5px),
+    radial-gradient(circle at 280px 40px, transparent 8px, rgba(200, 245, 255, 0.4) 9px, transparent 10px);
+}
+
+/* Light themes share white cards and dark tints. */
+[data-theme='cartoon'],
+[data-theme='piggy'] {
+  --panel: rgba(255, 255, 255, 0.78); --chip: rgba(255, 255, 255, 0.6); --chip-strong: rgba(255, 255, 255, 0.95);
+  --well: rgba(255, 255, 255, 0.7); --line: rgba(60, 40, 80, 0.12);
+  --decor: none; --decor-opacity: 0;
+  --title-font: var(--font);
+  --font: "Chalkboard SE", "Comic Sans MS", "Arial Rounded MT Bold", ui-rounded, "PingFang SC", sans-serif;
+  --piece-filter: drop-shadow(0 4px 0 rgba(40, 30, 60, 0.2));
+}
+
+/* Cartoon Land: bright sky, sunny colors and polka dots. */
+[data-theme='cartoon'] {
+  --accent: 255 94 126; --accent-light: 255 154 170; --accent-dark: 230 57 90; --ink: 255 255 255;
+  --fg: 43 45 66; --heading: 120 80 255; --muted: 90 100 130; --faint: 130 140 165; --soft: 70 80 110;
+  --sq-light: 255 251 230; --sq-dark: 94 200 242; --sq-light-label: 40 140 190; --sq-dark-label: 255 255 255;
+  --hl-last: 255 214 10; --hl-select: 255 214 10; --hint: 255 94 126;
+  --frame-1: 255 94 126; --frame-2: 255 201 60; --frame-3: 78 205 196; --frame-in-1: 255 255 255; --frame-in-2: 255 236 179;
+  --glow: 255 140 180;
+  --page-bg: linear-gradient(180deg, #a8e6ff 0%, #d7f4ff 55%, #fff6c2 100%);
+  --decor-opacity: 0.55;
+  --decor:
+    radial-gradient(circle at 30px 40px, #ffffff 9px, transparent 10px),
+    radial-gradient(circle at 150px 110px, #ffd93d 6px, transparent 7px),
+    radial-gradient(circle at 260px 50px, #ff9ab0 5px, transparent 6px);
+}
+
+/* Pink Piggy: soft pinks, fluffy clouds and green grass trim. */
+[data-theme='piggy'] {
+  --accent: 236 72 153; --accent-light: 249 168 212; --accent-dark: 219 39 119; --ink: 255 255 255;
+  --fg: 92 45 70; --heading: 236 72 153; --muted: 150 100 125; --faint: 185 140 160; --soft: 120 70 95;
+  --sq-light: 255 240 245; --sq-dark: 247 161 196; --sq-light-label: 220 110 160; --sq-dark-label: 255 255 255;
+  --hl-last: 255 230 120; --hl-select: 255 200 80; --hint: 90 170 90;
+  --frame-1: 255 143 184; --frame-2: 255 182 207; --frame-3: 140 210 140; --frame-in-1: 255 255 255; --frame-in-2: 255 228 236;
+  --glow: 255 150 190;
+  --page-bg:
+    linear-gradient(180deg, transparent 82%, rgba(150, 215, 140, 0.55) 100%),
+    linear-gradient(180deg, #ffe0eb 0%, #fff0f5 60%, #ffeef3 100%);
+  --decor-opacity: 0.8;
+  --decor:
+    radial-gradient(ellipse 34px 14px at 60px 50px, #ffffff 98%, transparent),
+    radial-gradient(ellipse 20px 12px at 80px 42px, #ffffff 98%, transparent),
+    radial-gradient(circle at 220px 140px, rgba(255, 150, 190, 0.45) 5px, transparent 6px);
+}
