@@ -80,8 +80,6 @@ You need a free [Cloudflare](https://www.cloudflare.com/) account.
 
 If you host the page somewhere other than `https://lizhaozhen.github.io`, add that address to `ALLOWED_ORIGINS` in `server/wrangler.toml` and deploy the server again.
 
-> In mainland China, `workers.dev` addresses can be slow or blocked. A custom domain on Cloudflare may help; test it from there first.
-
 ## Not in this first version
 
 Undo by agreement, rematch with sides swapped, a QR code and emoji reactions are planned for the next version.

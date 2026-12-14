@@ -80,8 +80,6 @@ npm run server
 
 如果网页不是放在 `https://lizhaozhen.github.io`，要把那个地址加到 `server/wrangler.toml` 的 `ALLOWED_ORIGINS` 里，再发布一次服务器。
 
-> 在中国大陆，`workers.dev` 的地址可能很慢或者打不开。在 Cloudflare 上绑一个自己的域名可能会好一些，建议先在大陆实际测一下。
-
 ## 第一版还没有的
 
 悔棋要对方同意、再来一局自动换边、二维码和表情反应，计划放在下一版。
