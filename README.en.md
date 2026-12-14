@@ -2,6 +2,8 @@
 
 [中文](README.md) · **English**
 
+**▶ Play online: https://lizhaozhen.github.io/Chess/**
+
 A chess web game for kids and parents to play and learn together.
 Play each other, or take on one of three computer opponents. There are 10 themes,
 character pieces, sounds and capture animations.
@@ -23,6 +25,8 @@ character pieces, sounds and capture animations.
 Your choices (theme, piece style, opponent, side, mute) are saved in the browser and are still there next time.
 
 ## Running it
+
+Just want to play? Open the online link above. The steps below are for running it on your own computer.
 
 Install [Node.js](https://nodejs.org/) first (version 20 or newer recommended).
 
