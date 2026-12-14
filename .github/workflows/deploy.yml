@@ -24,10 +24,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run check
+      # Set the repository variable ONLINE_SERVER_URL (Settings → Secrets and variables → Actions → Variables)
+      # to the game server's address to turn on online play. Without it, the online card says it isn't set up.
       - run: npm run build
+        env:
+          VITE_ONLINE_SERVER: ${{ vars.ONLINE_SERVER_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

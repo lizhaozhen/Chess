@@ -70,5 +70,7 @@ export function knock(at: number, pitch: number, volume: number) {
 
 // Play notes one after another.
 export function melody(at: number, notes: number[], gap: number, length: number, volume: number, type: OscillatorType = 'triangle') {
-  notes.forEach((frequency, index) => tone(at + index * gap, frequency, length, volume, type));
+  notes.forEach((frequency, index) => {
+    tone(at + index * gap, frequency, length, volume, type);
+  });
 }

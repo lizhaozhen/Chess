@@ -35,6 +35,7 @@ export default function CaptureEffect({ event, flipped, burst, characters, cheer
         <PieceView piece={event.piece} characters={characters} badge={false} className="h-full w-full" />
       </div>
       {Array.from({ length: particleCount }, (_, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a fixed set of particles that never changes order
         <span key={index} className="capture-particle absolute left-1/2 top-1/2 text-[50cqw] leading-none" style={particleStyle(index)}>
           {burst[index % burst.length]}
         </span>

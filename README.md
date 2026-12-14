@@ -13,6 +13,7 @@ character pieces, sounds and capture animations.
 | Feature | What it does |
 |---|---|
 | Two ways to play | Two players taking turns, or against the computer: 🐰 Bunny (easy to beat), 🦊 Fox (makes mistakes), 🦁 Lion (thinks hard) |
+| Play a friend online | Make a game link and send it to a friend on another device; moves show up on both screens right away. See [Online play](docs/en/online-play.md) |
 | Play White or Black | Against the computer you choose your side; as Black the board flips so your pieces are at the bottom |
 | Undo | Press **Undo** or ⌘/Ctrl + Z; against the computer it also takes back the computer's reply |
 | 10 themes | Classic Wood, Wizard Academy, Cartoon Land, Pink Piggy, Under the Sea, Dino World, Space Adventure, Candy Kingdom, Snowland, Rainbow Unicorn |
@@ -40,6 +41,18 @@ npm run dev
 
 Then open the address shown in the terminal (usually http://localhost:5173).
 
+For online games, also run the game server in a second terminal (see [Online play](docs/en/online-play.md)):
+
+```bash
+npm run server
+```
+
+To check the code (lint, type checks, unit tests), which also runs on GitHub for every push:
+
+```bash
+npm run check
+```
+
 To build a static site you can publish (output goes to `dist/`):
 
 ```bash
@@ -61,10 +74,11 @@ Tip: a pawn that reaches the far rank currently always becomes a queen.
 - [Code tour](docs/en/code-tour.md): what each file does and how data flows
 - [Making changes](docs/en/how-to.md): add a theme, change a sound, swap characters, tune the computer
 - [How the computer thinks](docs/en/how-the-computer-thinks.md): the chess engine in plain words, to read with your kids
+- [Online play](docs/en/online-play.md): how online games work, and how to put the game server online
 
 ## Built with
 
-React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js) (move rules)
+React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js) (move rules) · Cloudflare Workers + Durable Objects (online games) · Vitest · Biome
 
 Project conventions are in [AGENTS.md](AGENTS.md): every source file at most 200 lines,
 every function at most 50 lines, small readable components so a parent and child can learn together.

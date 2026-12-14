@@ -50,7 +50,7 @@ function SquareCell({ cell, props }: { cell: CellInfo; props: Props }) {
   const label = piece ? `${square} ${piece.color === 'w' ? props.copy.white : props.copy.black} ${props.copy.pieceNames[piece.type]}` : square;
   const labelColor = isLight ? 'text-sq-light-label' : 'text-sq-dark-label';
   return (
-    <button
+    <button type="button"
       aria-label={label}
       onClick={() => props.onSquareClick(square)}
       className={`group relative flex aspect-square items-center justify-center ${isLight ? 'bg-sq-light' : 'bg-sq-dark'} ${cell.isTarget ? 'cursor-pointer' : ''}`}
@@ -115,7 +115,8 @@ export default function ChessBoard(props: Props) {
     <div className="rounded-[22px] bg-gradient-to-br from-frame-1 via-frame-2 to-frame-3 p-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),0_0_60px_-10px_rgb(var(--glow)/0.45)]">
       <div className="rounded-2xl bg-gradient-to-br from-frame-in-1 to-frame-in-2 p-2 sm:p-3">
         <div ref={boardRef} className="relative">
-          <div role="grid" aria-label={props.copy.boardLabel} className="grid grid-cols-8 overflow-hidden rounded-lg ring-1 ring-black/40">
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot lay out the 8×8 grid reliably */}
+          <div role="group" aria-label={props.copy.boardLabel} className="grid grid-cols-8 overflow-hidden rounded-lg ring-1 ring-black/40">
             {buildCells(props).map((cell) => <SquareCell key={cell.square} cell={cell} props={props} />)}
           </div>
           {props.capture && (

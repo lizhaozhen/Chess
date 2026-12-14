@@ -25,7 +25,7 @@ const magic: Pack = {
   move: (t) => { tone(t, 659, 0.5, 0.1, 'triangle'); tone(t, 988, 0.6, 0.05); sparkle(t + 0.05); },
   capture: (t) => { noise(t, 0.3, 0.25, 'highpass', 800, 6000); tone(t + 0.04, 1319, 0.35, 0.1, 'triangle', 330); sparkle(t + 0.2); },
   castle: (t) => { tone(t, 659, 0.5, 0.1, 'triangle'); tone(t + 0.15, 880, 0.6, 0.1, 'triangle'); },
-  check: (t) => { [440, 523, 622].forEach((f) => tone(t, f, 0.8, 0.06, 'triangle')); tone(t, 110, 0.9, 0.12); },
+  check: (t) => { for (const f of [440, 523, 622]) tone(t, f, 0.8, 0.06, 'triangle'); tone(t, 110, 0.9, 0.12); },
   win: (t) => { melody(t, [523, 659, 784, 1047, 1319], 0.1, 0.8, 0.09); sparkle(t + 0.55); },
   undo: (t) => { tone(t, 1500, 0.35, 0.07, 'sine', 400); sparkle(t + 0.05); },
 };
@@ -37,7 +37,7 @@ const cartoon: Pack = {
   capture: (t) => { knock(t, 160, 0.6); tone(t + 0.05, 180, 0.15, 0.14, 'sine', 520); tone(t + 0.2, 520, 0.2, 0.12, 'sine', 260); },
   castle: (t) => { tone(t, 300, 0.1, 0.16, 'sine', 900); tone(t + 0.14, 360, 0.1, 0.16, 'sine', 1100); },
   check: (t) => { buzz(t, 392, 392, 0.14, 0.18, 1800); buzz(t + 0.16, 330, 330, 0.22, 0.18, 1800); },
-  win: (t) => { melody(t, [523, 659, 784, 1047], 0.09, 0.1, 0.05, 'square'); [523, 659, 784].forEach((f) => tone(t + 0.4, f, 0.7, 0.07, 'triangle')); },
+  win: (t) => { melody(t, [523, 659, 784, 1047], 0.09, 0.1, 0.05, 'square'); for (const f of [523, 659, 784]) tone(t + 0.4, f, 0.7, 0.07, 'triangle'); },
   undo: (t) => tone(t, 1400, 0.4, 0.1, 'sine', 300),
 };
 
@@ -50,7 +50,9 @@ const piggy: Pack = {
   move: (t) => squeak(t, 0.1),
   capture: (t) => { noise(t, 0.2, 0.15, 'lowpass', 900, 300); oink(t + 0.05); },
   castle: (t) => { squeak(t, 0.1); squeak(t + 0.18, 0.1); },
-  check: (t) => [0, 0.1, 0.2].forEach((d) => tone(t + d, 1500, 0.08, 0.08, 'sine', 2200)),
+  check: (t) => {
+    for (const d of [0, 0.1, 0.2]) tone(t + d, 1500, 0.08, 0.08, 'sine', 2200);
+  },
   win: (t) => melody(t, [784, 659, 784, 1047, 1319, 1047, 1568], 0.13, 0.45, 0.08),
   undo: (t) => tone(t, 1600, 0.18, 0.08, 'sine', 700),
 };

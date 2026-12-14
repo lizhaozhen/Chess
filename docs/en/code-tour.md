@@ -9,23 +9,31 @@ All source code lives in the `src/` folder.
 
 ```
 main.tsx                    Starts the page and loads all styles
-└── App.tsx                 Puts every part on the page
+└── App.tsx                 Puts every part on the page; the address (?game=…) decides local or online
     ├── useAppearance       Look and sound: theme, piece style, mute
-    ├── useMatch            The game: opponent settings + board + computer
-    │   ├── useGameSettings     Who you play and which side you take (opponents.ts)
-    │   ├── useChessGame        The game itself: moves, undo, captures
-    │   └── useComputer         On the computer's turn, asks the background thread for a move
-    │       └── engine/ai.worker.ts → engine/search.ts → engine/evaluate.ts
-    │
+    ├── useOnlineRoom       Which online game the address points to (online/roomLink.ts)
     ├── Header              Title, theme button, mute, language switch
     │   └── ThemePicker     Theme popup + piece style toggle
-    ├── PlayerBar ×2        Strips above and below the board: name, captured pieces, "Thinking…"
-    ├── ChessBoard          The board and its 64 squares
-    │   ├── PieceView       Draws one piece (classic image or character disc)
-    │   └── CaptureEffect   The capture animation
-    ├── StatusPanel         Right-hand panel: whose turn, undo, new game, move list
-    │   └── OpponentPicker  Choose the opponent and your side
+    ├── LocalGame           A game on this screen
+    │   ├── useMatch            Opponent settings + board + computer
+    │   │   ├── useGameSettings     Who you play and which side you take (opponents.ts)
+    │   │   ├── useChessGame        The moves, undo, new game
+    │   │   └── useComputer         On the computer's turn, asks the background thread for a move
+    │   │       └── engine/ai.worker.ts → engine/search.ts → engine/evaluate.ts
+    │   ├── OpponentPicker      Choose the opponent and your side
+    │   └── OnlineInvite        The "Play a friend online" card
+    ├── OnlineGame          A game with a friend on another screen (src/online/)
+    │   ├── useOnlineGame       Moves come from the server; your moves are sent to it
+    │   │   └── useRoomConnection   The WebSocket, reconnecting when it drops
+    │   └── OnlinePanel         Game code, copy/share link, connection status
     └── Rules               The rules guide at the bottom of the page
+
+Both games draw the same way:
+GameLayout → PlayerBar ×2 (name, captured pieces, "Thinking…", online dot)
+           → ChessBoard (PieceView, CaptureEffect)
+           → StatusPanel (whose turn, buttons, move list)
+useBoardInput   picking a piece and moving it
+useMoveFeedback the sound and capture animation for each new move
 ```
 
 ## Files
@@ -35,14 +43,16 @@ main.tsx                    Starts the page and loads all styles
 | File | What it does |
 |---|---|
 | `main.tsx` | Entry point: mounts `App` and loads all CSS |
-| `App.tsx` | Overall page layout; hands each hook's results to the components |
+| `App.tsx` | Overall page layout; shows the local game or the online game |
+| `LocalGame.tsx` | A game on this screen: opponent picker, undo and new game |
+| `GameLayout.tsx` | The board between two player bars, with the status panel beside it (used by both games) |
 | `Header.tsx` | Top bar: title, theme button, mute button, 中文/English |
 | `ThemePicker.tsx` | Theme popup; the mini board next to each theme uses that theme's own colors |
 | `ChessBoard.tsx` | The board: works out each square's state (selected, legal target, last move, king in check), flips for Black, shakes on capture |
 | `PieceView.tsx` | Draws one piece: the classic image, or a character disc with a small corner badge |
 | `CaptureEffect.tsx` | Capture animation: captured piece flies off, ring, emoji burst, "Gotcha!" |
 | `PlayerBar.tsx` | Player strip: name, "You"/opponent tag, thinking hint, captured pieces, material lead |
-| `StatusPanel.tsx` | Right-hand panel: status card, undo, new game, move list, tips |
+| `StatusPanel.tsx` | Right-hand panel: status card, the game's buttons, move list, tips |
 | `OpponentPicker.tsx` | Choose an opponent (two players / 🐰 / 🦊 / 🦁) and White or Black |
 | `Rules.tsx` | How each piece moves and the basic rules |
 
@@ -51,7 +61,9 @@ main.tsx                    Starts the page and loads all styles
 | File | What it does |
 |---|---|
 | `useMatch.ts` | Combines opponent settings, the game and the computer; decides whether to flip the board and what each player bar shows |
-| `useChessGame.ts` | The heart of the game: moves, undo, new game, capture events, ⌘/Ctrl + Z |
+| `useChessGame.ts` | A game on this screen: the list of moves, undo, new game, ⌘/Ctrl + Z |
+| `useBoardInput.ts` | Clicking on the board: pick a piece, then a lit-up square |
+| `useMoveFeedback.ts` | When a new move appears, plays its sound and starts the capture animation |
 | `useComputer.ts` | On the computer's turn, sends the position to the background thread and plays the answer (taking at least 0.7 s to "think") |
 | `opponents.ts` | Names and descriptions of the four opponents; saves the "opponent + side" setting |
 | `chessUtils.ts` | Helpers: piece image paths, captured pieces, which king is in check, capture events, how far undo goes back |
@@ -63,6 +75,10 @@ main.tsx                    Starts the page and loads all styles
 | `soundPacks.ts` / `kidSoundPacks.ts` | A full sound recipe set for each theme |
 | `audioKit.ts` | Basic sound building blocks: notes, noise, buzz, knock, short melodies |
 | `i18n.ts` | All Chinese and English text |
+
+### Online play (`src/online/`, `shared/`, `server/`)
+
+The page, the shared room rules and the game server. See [Online play](online-play.md) for every file.
 
 ### Computer opponent (`src/engine/`)
 
@@ -112,6 +128,25 @@ and `soundPacks.ts` combines them into sounds like "wooden tock", "laser pew" or
 When `useComputer` sees it's the computer's turn, it sends the current position (a line of text called FEN)
 to `ai.worker.ts`. That works out a move on a separate thread and sends it back, while the page stays responsive.
 If the position changes before the answer arrives (for example, you press Undo), that answer is thrown away.
+
+### 5. Online, the server has the real list of moves
+
+When you move, the page shows the move at once and sends it to the server with its number.
+The server checks it and sends the new list to both players. If the two ever disagree, the page shows the server's list.
+More in [Online play](online-play.md).
+
+## Tests and lint
+
+```bash
+npm run check
+```
+
+This runs three things, and GitHub runs them on every push (`.github/workflows/ci.yml`):
+
+- **Lint** (`npm run lint`, [Biome](https://biomejs.dev/)): catches common mistakes and enforces the size rules below.
+- **Type checks** (`npm run typecheck`): the page, the shared code and the server.
+- **Unit tests** (`npm test`, [Vitest](https://vitest.dev/)): files named `*.test.ts`, next to the code they test,
+  such as `shared/room.test.ts` (online room rules) and `src/engine/search.test.ts` (the computer finds a mate in one).
 
 ## Project conventions
 

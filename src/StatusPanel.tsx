@@ -2,27 +2,32 @@ import type { ReactNode } from 'react';
 import type { Chess, Color } from 'chess.js';
 import type { Copy } from './i18n';
 
-type Props = {
-  game: Chess; copy: Copy; computer: Color | null; setup: ReactNode;
-  canUndo: boolean; onUndo: () => void; onRestart: () => void;
-};
+// `you` is the side this screen plays (null when two people share it).
+// `ending` describes a game that ended without checkmate, such as a resignation.
+type Outcome = { you: Color | null; ending: string | null };
+type Props = Outcome & { game: Chess; copy: Copy; setup: ReactNode; actions: ReactNode; hints: string[] };
 
-// Against the computer, a checkmate says who won in kid-friendly words.
-function statusText(game: Chess, copy: Copy, computer: Color | null) {
+// The shared look of the big buttons under the status card.
+export const actionButton = 'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40';
+
+// When you play one side, a checkmate says who won in kid-friendly words.
+function statusText(game: Chess, copy: Copy, { you, ending }: Outcome) {
+  if (ending) return ending;
   const side = game.turn() === 'w' ? copy.white : copy.black;
-  if (game.isCheckmate() && computer) return game.turn() === computer ? copy.youWin : copy.youLose;
+  if (game.isCheckmate() && you) return game.turn() === you ? copy.youLose : copy.youWin;
   const status = game.isCheckmate() ? copy.checkmate : game.isDraw() ? copy.draw : game.isCheck() ? copy.check : copy.turn;
   return status.replace('{side}', side);
 }
 
-function StatusCard({ game, copy, computer }: { game: Chess; copy: Copy; computer: Color | null }) {
-  const tone = game.isGameOver() ? 'from-accent to-accent-dark text-ink' : game.isCheck() ? 'from-[#e0504a] to-[#9e2a2a] text-white' : 'from-chip-strong to-chip text-fg';
+function StatusCard({ game, copy, outcome }: { game: Chess; copy: Copy; outcome: Outcome }) {
+  const over = game.isGameOver() || outcome.ending !== null;
+  const tone = over ? 'from-accent to-accent-dark text-ink' : game.isCheck() ? 'from-[#e0504a] to-[#9e2a2a] text-white' : 'from-chip-strong to-chip text-fg';
   return (
     <div className={`flex items-center gap-4 rounded-2xl bg-gradient-to-br p-4 ring-1 ring-line ${tone}`}>
-      <span className="grid h-12 w-12 place-items-center rounded-xl bg-well text-3xl">{game.isGameOver() ? '🏆' : game.turn() === 'w' ? '♔' : '♚'}</span>
+      <span className="grid h-12 w-12 place-items-center rounded-xl bg-well text-3xl">{over ? '🏆' : game.turn() === 'w' ? '♔' : '♚'}</span>
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest opacity-70">{game.isGameOver() ? copy.gameOver : copy.nowPlaying}</p>
-        <p className="text-xl font-black">{statusText(game, copy, computer)}</p>
+        <p className="text-xs font-bold uppercase tracking-widest opacity-70">{over ? copy.gameOver : copy.nowPlaying}</p>
+        <p className="text-xl font-black">{statusText(game, copy, outcome)}</p>
       </div>
     </div>
   );
@@ -39,11 +44,12 @@ function MoveList({ history, copy }: { history: string[]; copy: Copy }) {
       <div className="mt-2 max-h-56 overflow-auto pr-1 text-sm">
         {rows.length === 0 && <p className="py-8 text-center text-xs text-faint">{copy.emptyMoves}</p>}
         {rows.map((pair, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: each row is one move number, and rows are only added at the end
           <div key={index} className={`grid grid-cols-[2.2rem_1fr_1fr] rounded-md px-2 py-1 ${index % 2 ? 'bg-chip' : ''}`}>
             <span className="text-faint">{index + 1}.</span>
             {pair.map((san, side) => {
               const isLatest = index * 2 + side === history.length - 1;
-              return <span key={side} className={`font-semibold ${isLatest ? 'text-accent' : 'text-fg'}`}>{san}</span>;
+              return <span key={side === 0 ? 'white' : 'black'} className={`font-semibold ${isLatest ? 'text-accent' : 'text-fg'}`}>{san}</span>;
             })}
           </div>
         ))}
@@ -52,21 +58,15 @@ function MoveList({ history, copy }: { history: string[]; copy: Copy }) {
   );
 }
 
-export default function StatusPanel({ game, copy, computer, setup, canUndo, onUndo, onRestart }: Props) {
-  const button = 'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40';
+export default function StatusPanel({ game, copy, you, ending, setup, actions, hints }: Props) {
   return (
     <aside className="flex flex-col gap-4 rounded-3xl bg-panel p-4 shadow-2xl ring-1 ring-line backdrop-blur-md">
       {setup}
-      <StatusCard game={game} copy={copy} computer={computer} />
-      <div className="grid grid-cols-2 gap-3">
-        <button onClick={onUndo} disabled={!canUndo} className={`${button} bg-gradient-to-b from-accent-light to-accent-dark text-ink shadow-lg shadow-accent-dark/20 enabled:hover:brightness-110`}>↶ {copy.undo}</button>
-        <button onClick={onRestart} className={`${button} bg-chip-strong text-fg ring-1 ring-line hover:bg-chip-strong`}>↻ {copy.restart}</button>
-      </div>
+      <StatusCard game={game} copy={copy} outcome={{ you, ending }} />
+      <div className="grid grid-cols-2 gap-3">{actions}</div>
       <MoveList history={game.history()} copy={copy} />
       <ul className="space-y-1.5 text-xs leading-5 text-muted">
-        <li>♟ {copy.instruction}</li>
-        <li>↶ {copy.undoHint}</li>
-        <li>♛ {copy.tip}</li>
+        {hints.map((hint) => <li key={hint}>{hint}</li>)}
       </ul>
     </aside>
   );

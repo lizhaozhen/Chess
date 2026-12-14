@@ -1,0 +1,17 @@
+# The online game server. Run it on your computer with `npm run server`;
+# put it on the internet with `npm run server:deploy` (needs a free Cloudflare account).
+name = "family-chess-rooms"
+main = "index.ts"
+compatibility_date = "2026-06-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "ChessRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChessRoom"]
+
+[vars]
+# Web pages allowed to connect. Add your own site here if you host the game somewhere else.
+ALLOWED_ORIGINS = "https://lizhaozhen.github.io,http://localhost:*,http://127.0.0.1:*"

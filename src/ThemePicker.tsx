@@ -29,7 +29,7 @@ function PieceStyleToggle({ theme, copy, pieceStyle, onPieceStyleChange }: Omit<
       <span className="text-xs font-extrabold uppercase tracking-widest text-muted">{copy.pieceStyle}</span>
       <div className="ml-auto flex rounded-full bg-chip p-1 text-xs font-bold ring-1 ring-line">
         {options.map(([style, text]) => (
-          <button key={style} aria-pressed={pieceStyle === style} onClick={() => onPieceStyleChange(style)} className={`rounded-full px-3 py-1.5 transition ${pieceStyle === style ? 'bg-accent text-ink' : 'text-muted hover:text-fg'}`}>{text}</button>
+          <button type="button" key={style} aria-pressed={pieceStyle === style} onClick={() => onPieceStyleChange(style)} className={`rounded-full px-3 py-1.5 transition ${pieceStyle === style ? 'bg-accent text-ink' : 'text-muted hover:text-fg'}`}>{text}</button>
         ))}
       </div>
     </div>
@@ -59,7 +59,7 @@ export default function ThemePicker(props: Props) {
 
   return (
     <div ref={ref} className="relative">
-      <button
+      <button type="button"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`${label}: ${current.name[locale]}`}
@@ -75,7 +75,7 @@ export default function ThemePicker(props: Props) {
           <p className="mb-2 px-1 text-xs font-extrabold uppercase tracking-widest text-muted">{label}</p>
           <div className="grid grid-cols-2 gap-2">
             {themes.map((option) => (
-              <button
+              <button type="button"
                 key={option.id}
                 role="menuitemradio"
                 aria-checked={theme === option.id}

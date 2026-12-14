@@ -18,7 +18,7 @@ const storageKey = 'chess-settings';
 function loadSettings(): GameSettings {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}') as Partial<GameSettings>;
-    const opponent = opponents.some((item) => item.id === saved.opponent) ? saved.opponent! : 'human';
+    const opponent = opponents.find((item) => item.id === saved.opponent)?.id ?? 'human';
     return { opponent, humanColor: saved.humanColor === 'b' ? 'b' : 'w' };
   } catch {
     return { opponent: 'human', humanColor: 'w' };

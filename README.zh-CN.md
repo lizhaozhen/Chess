@@ -12,6 +12,7 @@
 | 功能 | 说明 |
 |---|---|
 | 两种玩法 | 两人轮流对下，或者和电脑下：🐰 小兔子（很好赢）、🦊 小狐狸（偶尔犯错）、🦁 大狮子（认真思考） |
+| 和好友在线下 | 生成一个对局链接发给另一台设备上的好友，走的每一步两边马上都能看到。详见[在线对战](docs/zh/online-play.md) |
 | 执白或执黑 | 和电脑下时可以选执哪一方；执黑时棋盘自动翻转，你的棋子在下方 |
 | 悔棋 | 点"悔棋"或按 ⌘/Ctrl + Z；和电脑下时会同时退回电脑的那一步 |
 | 10 个主题 | 经典木纹、魔法学院、卡通乐园、粉红小猪、海底世界、恐龙世界、太空探险、糖果王国、冰雪世界、彩虹独角兽 |
@@ -39,6 +40,18 @@ npm run dev
 
 然后在浏览器打开终端里显示的地址（通常是 http://localhost:5173）。
 
+要玩在线对战，还要在另一个终端里运行游戏服务器（见[在线对战](docs/zh/online-play.md)）：
+
+```bash
+npm run server
+```
+
+检查代码（lint、类型检查、单元测试）。每次推送到 GitHub 时也会自动跑一遍：
+
+```bash
+npm run check
+```
+
 打包成可以发布的静态网页（输出到 `dist/` 文件夹）：
 
 ```bash
@@ -60,10 +73,11 @@ npm run build
 - [代码导览](docs/zh/code-tour.md)：每个文件是做什么的，数据是怎么流动的
 - [动手改一改](docs/zh/how-to.md)：加一个主题、换一个音效、换角色、调电脑难度
 - [电脑是怎么想的](docs/zh/how-the-computer-thinks.md)：用大白话讲象棋引擎，适合和孩子一起读
+- [在线对战](docs/zh/online-play.md)：在线对局是怎么工作的，以及怎么把游戏服务器放到网上
 
 ## 技术栈
 
-React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js)（走法规则）
+React 18 · TypeScript · Tailwind CSS 3 · Vite 6 · [chess.js](https://github.com/jhlywa/chess.js)（走法规则） · Cloudflare Workers + Durable Objects（在线对战） · Vitest · Biome
 
 项目约定写在 [AGENTS.md](AGENTS.md)：每个源文件不超过 200 行，每个函数不超过 50 行，
 组件尽量小、好读，方便大人和孩子一起学。

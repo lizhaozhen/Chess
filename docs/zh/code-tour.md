@@ -9,23 +9,31 @@
 
 ```
 main.tsx                    启动页面，载入所有样式
-└── App.tsx                 把所有部件摆到页面上
+└── App.tsx                 把所有部件摆到页面上；看地址（?game=…）决定本地下还是在线下
     ├── useAppearance       外观：主题、棋子样式、静音
-    ├── useMatch            对局：对手设置 + 棋局 + 电脑
-    │   ├── useGameSettings     对手是谁、我执哪一方（opponents.ts）
-    │   ├── useChessGame        棋局本身：走棋、悔棋、吃子
-    │   └── useComputer         轮到电脑时，向后台线程要一步棋
-    │       └── engine/ai.worker.ts → engine/search.ts → engine/evaluate.ts
-    │
+    ├── useOnlineRoom       地址里是哪一局在线对局（online/roomLink.ts）
     ├── Header              标题、主题按钮、静音、语言切换
     │   └── ThemePicker     弹出的主题面板 + 棋子样式开关
-    ├── PlayerBar ×2        棋盘上下两条：玩家名、吃掉的子、"思考中…"
-    ├── ChessBoard          棋盘和 64 个格子
-    │   ├── PieceView       画一个棋子（经典图片或角色圆片）
-    │   └── CaptureEffect   吃子动画
-    ├── StatusPanel         右侧面板：轮到谁、悔棋、重新开始、棋谱
-    │   └── OpponentPicker  选对手和执哪一方
+    ├── LocalGame           在这块屏幕上下的棋
+    │   ├── useMatch            对手设置 + 棋局 + 电脑
+    │   │   ├── useGameSettings     对手是谁、我执哪一方（opponents.ts）
+    │   │   ├── useChessGame        走法列表、悔棋、重新开始
+    │   │   └── useComputer         轮到电脑时，向后台线程要一步棋
+    │   │       └── engine/ai.worker.ts → engine/search.ts → engine/evaluate.ts
+    │   ├── OpponentPicker      选对手和执哪一方
+    │   └── OnlineInvite        "和好友在线下"卡片
+    ├── OnlineGame          和另一台设备上的好友下（src/online/）
+    │   ├── useOnlineGame       走法来自服务器；你走的棋发给服务器
+    │   │   └── useRoomConnection   WebSocket 连接，断了会重连
+    │   └── OnlinePanel         对局码、复制/分享链接、连接状态
     └── Rules               页面底部的规则讲解
+
+两种对局的画法一样：
+GameLayout → PlayerBar ×2（名字、吃掉的子、"思考中…"、在线小圆点）
+           → ChessBoard（PieceView、CaptureEffect）
+           → StatusPanel（轮到谁、按钮、棋谱）
+useBoardInput   选棋子、走棋
+useMoveFeedback 每走一步的音效和吃子动画
 ```
 
 ## 文件清单
@@ -35,14 +43,16 @@ main.tsx                    启动页面，载入所有样式
 | 文件 | 做什么 |
 |---|---|
 | `main.tsx` | 程序入口，把 `App` 放进页面，载入所有 CSS |
-| `App.tsx` | 页面的总布局，把各个 hook 的结果分给各个组件 |
+| `App.tsx` | 页面的总布局；显示本地对局或在线对局 |
+| `LocalGame.tsx` | 在这块屏幕上下的棋：选对手、悔棋、重新开始 |
+| `GameLayout.tsx` | 两条玩家栏夹着棋盘，旁边是状态面板（两种对局共用） |
 | `Header.tsx` | 顶部：标题、主题按钮、静音按钮、中文/English |
 | `ThemePicker.tsx` | 主题选择弹窗；每个主题旁边的小棋盘用的是那个主题自己的颜色 |
 | `ChessBoard.tsx` | 棋盘：算出每个格子的状态（选中、可走、上一步、被将军），执黑时翻转，吃子时震动 |
 | `PieceView.tsx` | 画一个棋子：经典图片，或者"角色圆片 + 角落小标记" |
 | `CaptureEffect.tsx` | 吃子动画：被吃的子飞走、光环、炸开的小图案、"吃掉啦！" |
 | `PlayerBar.tsx` | 玩家栏：名字、"你/对手"标签、思考中、吃掉的子、子力领先 |
-| `StatusPanel.tsx` | 右侧面板：状态卡、悔棋、重新开始、棋谱、小提示 |
+| `StatusPanel.tsx` | 右侧面板：状态卡、这局的按钮、棋谱、小提示 |
 | `OpponentPicker.tsx` | 选对手（两人 / 🐰 / 🦊 / 🦁）和执白执黑 |
 | `Rules.tsx` | 每种棋子怎么走、基本规则 |
 
@@ -51,7 +61,9 @@ main.tsx                    启动页面，载入所有样式
 | 文件 | 做什么 |
 |---|---|
 | `useMatch.ts` | 把对手设置、棋局和电脑组合在一起；决定棋盘要不要翻转、玩家栏显示什么 |
-| `useChessGame.ts` | 棋局的核心：走棋、悔棋、重新开始、记录吃子、⌘/Ctrl + Z |
+| `useChessGame.ts` | 在这块屏幕上下的棋：走法列表、悔棋、重新开始、⌘/Ctrl + Z |
+| `useBoardInput.ts` | 点棋盘：先选棋子，再点亮起的格子 |
+| `useMoveFeedback.ts` | 出现新的一步时，播放音效、开始吃子动画 |
 | `useComputer.ts` | 轮到电脑时把局面发给后台线程，收到答案后走棋（至少"想" 0.7 秒） |
 | `opponents.ts` | 四种对手的名字和介绍；保存"对手 + 执哪方"的设置 |
 | `chessUtils.ts` | 小工具：棋子图片路径、吃掉了哪些子、哪个王被将军、吃子事件、悔棋退到哪一步 |
@@ -63,6 +75,10 @@ main.tsx                    启动页面，载入所有样式
 | `soundPacks.ts` / `kidSoundPacks.ts` | 每个主题的一整套音效配方 |
 | `audioKit.ts` | 发声的基本零件：音符、噪声、嗡嗡声、敲击声、小旋律 |
 | `i18n.ts` | 所有中英文文字 |
+
+### 在线对战（`src/online/`、`shared/`、`server/`）
+
+网页部分、共用的房间规则和游戏服务器。每个文件的说明见[在线对战](online-play.md)。
 
 ### 电脑对手（`src/engine/`）
 
@@ -111,6 +127,25 @@ main.tsx                    启动页面，载入所有样式
 `useComputer` 发现轮到电脑时，把当前局面（一串叫 FEN 的文字）发给 `ai.worker.ts`。
 它在另一个线程里算好一步棋再发回来，页面在这期间照常响应。
 如果在它想好之前局面变了（比如你点了悔棋），这次的答案会被丢掉。
+
+### 5. 在线时，真正的走法列表在服务器上
+
+你走一步时，网页马上显示，同时把这一步连同它的序号发给服务器。
+服务器检查后，把新的走法列表发给两边。万一两边不一致，网页以服务器的为准。
+详见[在线对战](online-play.md)。
+
+## 测试和 lint
+
+```bash
+npm run check
+```
+
+它会跑三样东西，每次推送到 GitHub 时也会自动跑（`.github/workflows/ci.yml`）：
+
+- **Lint**（`npm run lint`，用 [Biome](https://biomejs.dev/)）：找出常见错误，并检查下面说的文件和函数长度规定。
+- **类型检查**（`npm run typecheck`）：网页、共用代码和服务器。
+- **单元测试**（`npm test`，用 [Vitest](https://vitest.dev/)）：名字是 `*.test.ts` 的文件，放在被测代码旁边，
+  比如 `shared/room.test.ts`（在线房间规则）和 `src/engine/search.test.ts`（电脑能找到一步杀）。
 
 ## 项目约定
 

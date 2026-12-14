@@ -36,12 +36,14 @@ const squareBonus: Record<PieceSymbol, number[]> = {
 // Score of the position: positive means White is better, negative means Black is better.
 export function evaluate(game: Chess): number {
   let score = 0;
-  game.board().forEach((rank, row) => rank.forEach((piece, column) => {
+  game.board().forEach((rank, row) => {
+    rank.forEach((piece, column) => {
     if (!piece) return;
     // Black reads the table upside down, because its pieces start at the top.
     const index = piece.color === 'w' ? row * 8 + column : (7 - row) * 8 + column;
     const value = pieceValue[piece.type] + squareBonus[piece.type][index];
     score += piece.color === 'w' ? value : -value;
-  }));
+    });
+  });
   return score;
 }

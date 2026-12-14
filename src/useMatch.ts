@@ -29,7 +29,8 @@ export function useMatch(locale: Locale, copy: Copy) {
   }
 
   return {
-    ...chess, settings, computer, flipped, changeSettings,
+    ...chess, settings, flipped, changeSettings,
+    you: computer ? settings.humanColor : null,
     top: player(flipped ? 'w' : 'b'),
     bottom: player(flipped ? 'b' : 'w'),
   };

@@ -1,46 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Chess } from 'chess.js';
-import type { Color, Move, Square } from 'chess.js';
-import { playSound, soundForMove } from './sounds';
-import { captureOf, undoTarget } from './chessUtils';
-import type { CaptureEvent } from './chessUtils';
+import type { Color, Move } from 'chess.js';
+import { playSound } from './sounds';
+import { undoTarget } from './chessUtils';
+import { replay } from '../shared/replay';
+import type { MoveInput } from '../shared/replay';
 import type { EngineMove } from './engine/search';
+import { useBoardInput } from './useBoardInput';
+import { useMoveFeedback } from './useMoveFeedback';
 
-// A move is stored as "from → to". The game is rebuilt from this list,
+// A game on this screen. It is stored as a list of moves and rebuilt from that list,
 // so undoing a move is as simple as removing the last item.
-type MoveInput = { from: Square; to: Square; promotion: 'q' };
-
-function replay(moves: MoveInput[]) {
-  const game = new Chess();
-  moves.forEach((move) => game.move(move));
-  return game;
-}
-
 // `computer` is the color the computer plays, or null when two people play.
 export function useChessGame(computer: Color | null) {
   const [moves, setMoves] = useState<MoveInput[]>([]);
-  const [selected, setSelected] = useState<Square | null>(null);
-  const [capture, setCapture] = useState<CaptureEvent | null>(null);
   const game = useMemo(() => replay(moves), [moves]);
-  const legalMoves = useMemo(() => (selected ? game.moves({ square: selected, verbose: true }) : []), [game, selected]);
-  const targets = legalMoves.map((move) => move.to);
   const takeBackTo = undoTarget(moves.length, computer);
-
-  function play(move: Move) {
-    setMoves((old) => [...old, { from: move.from, to: move.to, promotion: 'q' }]);
-    setSelected(null);
-    setCapture(captureOf(move));
-    playSound(soundForMove(move));
-  }
-
-  function clickSquare(square: Square) {
-    if (game.turn() === computer) return; // Wait for the computer to finish its move.
-    const move = legalMoves.find((legal) => legal.to === square);
-    if (selected && move) return play(move);
-    const pickPiece = game.get(square)?.color === game.turn() && square !== selected;
-    setSelected(pickPiece ? square : null);
-    if (pickPiece) playSound('select');
-  }
+  const play = (move: Move) => setMoves((old) => [...old, { from: move.from, to: move.to, promotion: 'q' }]);
+  const input = useBoardInput(game, (color) => color !== computer, play); // Wait for the computer to finish its move.
+  const capture = useMoveFeedback(game);
 
   // The computer's chosen move, from the background worker.
   function playComputerMove(choice: EngineMove) {
@@ -51,16 +28,10 @@ export function useChessGame(computer: Color | null) {
   function undo() {
     if (takeBackTo === null) return;
     setMoves(moves.slice(0, takeBackTo));
-    setSelected(null);
-    setCapture(null);
     playSound('undo');
   }
 
-  function restart() {
-    setMoves([]);
-    setSelected(null);
-    setCapture(null);
-  }
+  const restart = () => setMoves([]);
 
   // Ctrl+Z (or ⌘+Z on a Mac) takes back the last move.
   // No dependency list: the listener is renewed each render so it always sees the latest moves.
@@ -75,5 +46,5 @@ export function useChessGame(computer: Color | null) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  return { game, selected, targets, capture, clickSquare, playComputerMove, undo, restart, canUndo: takeBackTo !== null };
+  return { game, ...input, capture, playComputerMove, undo, restart, canUndo: takeBackTo !== null };
 }
