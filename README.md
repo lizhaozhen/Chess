@@ -47,7 +47,7 @@ For online games, also run the game server in a second terminal (see [Online pla
 npm run server
 ```
 
-To check the code (lint, type checks, unit tests), which also runs on GitHub for every push:
+To check the code (lint, type checks, unit tests), which also runs on GitHub for every pull request:
 
 ```bash
 npm run check

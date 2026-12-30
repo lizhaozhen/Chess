@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the push when the checks fail.
+exec make check
