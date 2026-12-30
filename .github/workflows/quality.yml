@@ -1,0 +1,11 @@
+# Runs the shared quality gate. Its steps live in lizhaozhen/engineering-standards.
+name: quality
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    uses: lizhaozhen/engineering-standards/.github/workflows/node.yml@v1

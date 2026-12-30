@@ -46,7 +46,7 @@ npm run dev
 npm run server
 ```
 
-检查代码（lint、类型检查、单元测试）。每次推送到 GitHub 时也会自动跑一遍：
+检查代码（lint、类型检查、单元测试）。GitHub 上每个 pull request 也会自动跑一遍：
 
 ```bash
 npm run check

@@ -140,12 +140,30 @@ useMoveFeedback 每走一步的音效和吃子动画
 npm run check
 ```
 
-它会跑三样东西，每次推送到 GitHub 时也会自动跑（`.github/workflows/ci.yml`）：
+它会跑三样东西（`make check` 跑的也是这三样）：
 
 - **Lint**（`npm run lint`，用 [Biome](https://biomejs.dev/)）：找出常见错误，并检查下面说的文件和函数长度规定。
 - **类型检查**（`npm run typecheck`）：网页、共用代码和服务器。
 - **单元测试**（`npm test`，用 [Vitest](https://vitest.dev/)）：名字是 `*.test.ts` 的文件，放在被测代码旁边，
   比如 `shared/room.test.ts`（在线房间规则）和 `src/engine/search.test.ts`（电脑能找到一步杀）。
+
+同样的检查会在四个时候自动跑：
+
+| 什么时候 | 在哪里设置 | 没通过会怎样 |
+|---|---|---|
+| Claude Code 准备收工 | `.claude/settings.json`、`.claude/hooks/check.sh` | 错误交回给 Claude，再试一次 |
+| 你运行 `git push` | `.githooks/pre-push` | 推送停止 |
+| 新建或更新 pull request | `.github/workflows/quality.yml` | pull request 显示红色的检查结果 |
+| `main` 有变化 | `.github/workflows/deploy.yml` | 网站不会更新 |
+
+pull request 的检查还会打包网站，并查找泄露的密码和密钥。具体步骤放在
+[engineering-standards](https://github.com/lizhaozhen/engineering-standards)，和其他项目共用。
+
+克隆项目后，运行一次下面的命令，打开推送前检查：
+
+```bash
+make setup
+```
 
 ## 项目约定
 

@@ -141,12 +141,30 @@ More in [Online play](online-play.md).
 npm run check
 ```
 
-This runs three things, and GitHub runs them on every push (`.github/workflows/ci.yml`):
+This runs three things (`make check` runs the same three):
 
 - **Lint** (`npm run lint`, [Biome](https://biomejs.dev/)): catches common mistakes and enforces the size rules below.
 - **Type checks** (`npm run typecheck`): the page, the shared code and the server.
 - **Unit tests** (`npm test`, [Vitest](https://vitest.dev/)): files named `*.test.ts`, next to the code they test,
   such as `shared/room.test.ts` (online room rules) and `src/engine/search.test.ts` (the computer finds a mate in one).
+
+The same checks run by themselves at four moments:
+
+| When | Set up in | If they fail |
+|---|---|---|
+| Claude Code is about to finish | `.claude/settings.json`, `.claude/hooks/check.sh` | Claude gets the errors and one more try |
+| You run `git push` | `.githooks/pre-push` | The push stops |
+| A pull request is opened or updated | `.github/workflows/quality.yml` | The pull request shows a red check |
+| `main` changes | `.github/workflows/deploy.yml` | The website is not updated |
+
+The pull request check also builds the site and looks for leaked passwords and keys. Its steps live in
+[engineering-standards](https://github.com/lizhaozhen/engineering-standards), shared with other projects.
+
+After cloning, turn on the push check once:
+
+```bash
+make setup
+```
 
 ## Project conventions
 
